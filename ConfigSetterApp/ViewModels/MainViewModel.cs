@@ -35,6 +35,16 @@ namespace ConfigSetterApp.ViewModels
 
         public ObservableCollection<ConfigSection> Sections { get; set; }
 
+        public string ConfigPath
+        {
+            get => _configPath;
+            set
+            {
+                _configPath = value;
+                OnPropertyChanged();
+            }
+        }
+
         public ConfigSection SelectedSection
         {
             get => _selectedSection;
@@ -60,7 +70,7 @@ namespace ConfigSetterApp.ViewModels
             
             if (potentialPath != null)
             {
-                _configPath = Path.Combine(potentialPath, "camera0_config.ini");
+                ConfigPath = Path.Combine(potentialPath, "camera0_config.ini");
                 LoadConfig();
             }
         }
@@ -75,7 +85,7 @@ namespace ConfigSetterApp.ViewModels
 
             if (openFileDialog.ShowDialog() == true)
             {
-                _configPath = openFileDialog.FileName;
+                ConfigPath = openFileDialog.FileName;
                 LoadConfig();
             }
         }
@@ -97,9 +107,9 @@ namespace ConfigSetterApp.ViewModels
 
         private void LoadConfig()
         {
-            if (File.Exists(_configPath))
+            if (File.Exists(ConfigPath))
             {
-                var loaded = IniParser.Parse(_configPath);
+                var loaded = IniParser.Parse(ConfigPath);
                 Sections.Clear();
                 foreach (var sec in loaded) Sections.Add(sec);
 
@@ -109,12 +119,12 @@ namespace ConfigSetterApp.ViewModels
 
         private void SaveConfig(object obj)
         {
-            if (string.IsNullOrEmpty(_configPath)) return;
+            if (string.IsNullOrEmpty(ConfigPath)) return;
 
             try
             {
-                IniParser.Save(_configPath, new List<ConfigSection>(Sections));
-                MessageBox.Show($"Configuration saved to {_configPath}", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                IniParser.Save(ConfigPath, new List<ConfigSection>(Sections));
+                //MessageBox.Show($"Configuration saved to {ConfigPath}", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {

@@ -28,18 +28,29 @@
         <Border Grid.Column="0" Background="{StaticResource SidebarBackgroundBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/> <!-- Title -->
+                    <RowDefinition Height="Auto"/> <!-- Load Button -->
+                    <RowDefinition Height="Auto"/> <!-- Section Header -->
+                    <RowDefinition Height="*"/>    <!-- List -->
                 </Grid.RowDefinitions>
                 
-                <TextBlock Text="SECTIONS" Margin="20,20,20,10" Foreground="{StaticResource SecondaryTextBrush}" FontSize="12" FontWeight="Bold"/>
+                <!-- App Title -->
+                <TextBlock Grid.Row="0" Text="ConfigSetter" Margin="20,25,20,5" FontSize="18" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"/>
 
-                <Button Grid.Row="0" Content="📂 Load INI File" Command="{Binding LoadCommand}" 
-                        Margin="10,0,10,10" Background="Transparent" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"/>
+                <!-- Load Button -->
+                <Button Grid.Row="1" Command="{Binding LoadCommand}" Margin="20,10,20,20" 
+                        Background="{StaticResource ControlBackgroundBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                        HorizontalContentAlignment="Left" Padding="10,8">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="📂" Margin="0,0,10,0"/>
+                        <TextBlock Text="Open Config File" FontSize="13"/>
+                    </StackPanel>
+                </Button>
+                
+                <TextBlock Grid.Row="2" Text="SECTIONS" Margin="20,10,20,5" Foreground="{StaticResource SecondaryTextBrush}" FontSize="11" FontWeight="Bold" Opacity="0.7"/>
 
-                <ListBox Grid.Row="2" ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection, Mode=TwoWay}"
-                         Background="Transparent" BorderThickness="0">
+                <ListBox Grid.Row="3" ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection, Mode=TwoWay}"
+                         Background="Transparent" BorderThickness="0" Margin="0,5,0,0">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Name}" FontSize="14"/>
@@ -71,18 +82,20 @@
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="200"/> <!-- Increased width for value input -->
                                         </Grid.ColumnDefinitions>
                                         
                                         <!-- Key & Description -->
-                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding Key}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,20,0">
+                                            <TextBlock Text="{Binding Key}" FontSize="15" FontWeight="Medium" Margin="0,0,0,4"/>
                                             <TextBlock Text="{Binding Description}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap"
-                                                       Visibility="{Binding Description, Converter={StaticResource StringToVisConverter}}"/>
+                                                       Visibility="{Binding Description, Converter={StaticResource StringToVisConverter}}"
+                                                       LineHeight="18"/>
                                         </StackPanel>
                                         
                                         <!-- Value Input -->
-                                        <TextBox Grid.Column="1" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"/>
+                                        <TextBox Grid.Column="1" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" 
+                                                 VerticalAlignment="Top" Padding="8,6"/>
                                     </Grid>
                                 </StackPanel>
                             </Border>
@@ -92,10 +105,24 @@
             </ScrollViewer>
 
             <!-- Footer / Actions -->
-            <Border Grid.Row="2" Padding="20" Background="{StaticResource SidebarBackgroundBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Content="Save Changes" Command="{Binding SaveCommand}" Width="150"/>
-                </StackPanel>
+            <Border Grid.Row="2" Padding="20,15" Background="{StaticResource SidebarBackgroundBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- File Status -->
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Orientation="Horizontal">
+                        <TextBlock Text="Current File:" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,10,0" FontSize="12"/>
+                        <TextBlock Text="{Binding ConfigPath}" Foreground="{StaticResource PrimaryTextBrush}" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding ConfigPath}"/>
+                    </StackPanel>
+
+                    <!-- Save Button -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button Content="Save Changes" Command="{Binding SaveCommand}" Width="150"/>
+                    </StackPanel>
+                </Grid>
             </Border>
         </Grid>
     </Grid>
