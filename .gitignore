@@ -1,0 +1,16 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# Configs (Optional: decide if you want to track config files)
+# configs/
+
+# Artifacts
+.gemini/

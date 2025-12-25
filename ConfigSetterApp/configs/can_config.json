@@ -1,0 +1,12 @@
+{
+  "can_devices": [
+    {
+      "name": "main_bus",
+      "windows": { "channel": "PCAN_USBBUS1", "baudrate": "500000" },
+      "linux":   { "channel": "can0", "baudrate": "500000", "sample_point": "0.875" },
+      "virtual": false,
+      "fd": false,
+      "virtual_description":"virtual: true → Uses vcan0 on Linux instead of the normal channel."
+    }
+  ]
+}

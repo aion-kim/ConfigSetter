@@ -1,0 +1,28 @@
+{
+  "defaults": { "enabled": false, "valve_us": 500 },
+
+  "models": {
+    "testModel": {
+      "classes": {
+        "Background": { "enabled": false, "valve_us": 0 },
+        "*_Bright":   { "enabled": true,  "valve_us": 650 },
+        "*_Dark":     { "enabled": true, "valve_us": 700 },
+        "GLASS_*":    { "enabled": false,  "valve_us": 900 }
+      }
+    }
+
+  },
+
+  "active_profile": "plastics_only",
+  "comments": "PROFILE OVERWRITES ABOVE MODEL SETTINGS!!!!",
+  "profiles": {
+    "plastics_only": {
+      "classes": {
+        "*":       { "enabled": false },
+        "PET_*":    { "enabled": true, "valve_us": 400 },
+        "PE_*":    { "enabled": true, "valve_us": 700 },
+        "PP_*":    { "enabled": true, "valve_us": 700 }
+      }
+    }
+  }
+}
